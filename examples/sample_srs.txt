@@ -1,0 +1,119 @@
+Software Requirements Specification (SRS)
+Library Management System
+
+1. Introduction
+
+The Library Management System is a comprehensive software application designed to manage the operations of a library. The system enables librarians to manage books, members, and loan transactions efficiently. It provides a user-friendly interface for both administrators and library members to interact with the system.
+
+2. System Overview
+
+The system consists of several key components that work together to provide complete library management functionality. The system maintains a database of books, members, and transactions. It supports multiple user roles including Administrator, Librarian, and Member.
+
+3. Actors
+
+The system has the following actors:
+
+- Administrator: Manages the system, adds and removes librarians, configures system settings
+- Librarian: Manages books, processes loans and returns, manages member accounts
+- Member: Searches for books, borrows books, returns books, views account information
+- Guest: Can search the catalog but cannot borrow books
+
+4. Functional Requirements
+
+FR1: User Authentication
+The system shall authenticate users based on their credentials. Users must provide a username and password to access the system. The system validates credentials against the user database.
+
+FR2: Book Management
+The Librarian can add new books to the system. Each book has a title, author, ISBN, publisher, and publication date. The system maintains the quantity and availability of each book. Books can be categorized by genre and subject.
+
+FR3: Member Management
+The Administrator and Librarian can create new member accounts. Each member has a unique member ID, name, email, phone number, and address. Members can have different membership types such as Regular, Student, or Premium.
+
+FR4: Book Search
+Users can search for books by title, author, ISBN, or subject. The system displays search results with book details and availability status. The search function supports partial matching and filters.
+
+FR5: Book Loan Processing
+Members can borrow available books. The Librarian processes the loan transaction. The system records the loan date, due date, and member information. The system checks if the member has exceeded the borrowing limit. Each member can borrow a maximum of 5 books at a time.
+
+FR6: Book Return Processing
+Members return books to the library. The Librarian processes the return transaction. The system calculates any late fees if the book is returned after the due date. The system updates the book availability status.
+
+FR7: Fine Management
+The system automatically calculates fines for overdue books. The fine rate is $1 per day for regular books and $2 per day for reference books. Members must pay fines before borrowing new books. The system maintains a record of all fines and payments.
+
+FR8: Report Generation
+The Administrator can generate various reports including:
+- Books currently on loan
+- Overdue books
+- Popular books
+- Member activity
+- Revenue from fines
+
+5. Use Cases
+
+UC1: Borrow Book
+Actor: Member, Librarian
+Description: A member requests to borrow a book. The librarian checks book availability and processes the loan if the book is available and the member has not exceeded the borrowing limit.
+Preconditions: Member must be registered, Book must be available
+Postconditions: Book is marked as borrowed, Loan record is created
+
+UC2: Return Book
+Actor: Member, Librarian
+Description: A member returns a borrowed book. The librarian processes the return and checks for any late fees.
+Preconditions: Book must be currently borrowed by the member
+Postconditions: Book availability is updated, Late fees are calculated if applicable
+
+UC3: Search Book Catalog
+Actor: Member, Guest, Librarian
+Description: User searches for books in the catalog using various search criteria.
+Preconditions: None
+Postconditions: Search results are displayed
+
+UC4: Add New Book
+Actor: Librarian
+Description: Librarian adds a new book to the library system with all relevant details.
+Preconditions: Librarian must be authenticated
+Postconditions: New book is added to the catalog
+
+UC5: Register New Member
+Actor: Librarian, Administrator
+Description: Librarian or Administrator creates a new member account with personal information and membership type.
+Preconditions: User must have administrative privileges
+Postconditions: New member account is created
+
+6. System Components
+
+The system consists of the following main components:
+
+- User Interface: Provides the frontend for user interactions
+- Authentication Service: Handles user login and authentication
+- Book Service: Manages book-related operations
+- Member Service: Manages member accounts and information
+- Loan Service: Processes book loans and returns
+- Fine Calculator: Calculates and manages fines
+- Report Generator: Creates various system reports
+- Database Manager: Handles all database operations
+
+7. Relationships and Interactions
+
+The User Interface communicates with the Authentication Service for login. The Loan Service uses the Book Service to check book availability. The Loan Service interacts with the Member Service to verify member status. The Fine Calculator depends on the Loan Service to determine overdue books. The Report Generator retrieves data from all services to create comprehensive reports.
+
+The Member entity has an association with the Loan entity. Each loan contains a Book reference. The Book entity can have multiple copies represented by the BookCopy entity. The Administrator and Librarian entities extend the User entity, inheriting authentication properties.
+
+8. Non-Functional Requirements
+
+NFR1: The system shall respond to user queries within 2 seconds
+NFR2: The system shall be available 99.9% of the time
+NFR3: The system shall support at least 100 concurrent users
+NFR4: All sensitive data shall be encrypted
+
+9. Constraints
+
+- The system must be developed using object-oriented principles
+- The system must use a relational database
+- The user interface must be web-based
+- The system must comply with library standards
+
+10. Conclusion
+
+This SRS document outlines the requirements for the Library Management System. The system provides comprehensive functionality for managing library operations including book management, member management, loan processing, and reporting capabilities.

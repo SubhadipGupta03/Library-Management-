@@ -1,0 +1,33 @@
+{
+  "system": {
+    "name": "UML Diagram Generator",
+    "version": "1.0.0"
+  },
+  "processing": {
+    "enable_hitl": true,
+    "confidence_threshold": 60,
+    "review_threshold": 60
+  },
+  "nlp": {
+    "model": "en_core_web_sm",
+    "language": "en"
+  },
+  "output": {
+    "formats": ["plantuml", "xml", "json"],
+    "default_directory": "./output"
+  },
+  "scoring": {
+    "weights": {
+      "context_length": 0.15,
+      "keyword_match": 0.25,
+      "structure_completeness": 0.30,
+      "relationship_consistency": 0.20,
+      "naming_convention": 0.10
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": null
+  }
+}

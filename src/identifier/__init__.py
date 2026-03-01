@@ -1,0 +1,1 @@
+"""UML Component Identification Module"""

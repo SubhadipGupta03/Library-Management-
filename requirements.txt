@@ -1,0 +1,18 @@
+# AI-Based Automated UML Diagram Generator
+
+## Required Python Packages
+
+# Core dependencies
+spacy>=3.5.0
+python-docx>=0.8.11
+PyPDF2>=3.0.0
+
+# NLP and text processing
+nltk>=3.8.0
+
+# Data handling
+numpy>=1.24.0
+
+# Optional: For advanced features
+# scikit-learn>=1.2.0  # For ML-based classification
+# transformers>=4.25.0  # For BERT-based entity extraction
